@@ -1,28 +1,30 @@
-/* Variáveis para cores e tipografia */
+/* Variáveis para cores e tipografia (Design Tokens) */
 :root {
     /* Cores principais do layout */
-    --color-dark-brown: #3F2305;        /* Fundo do Header e Footer */
-    --color-light-beige: #F5F0E1;       /* Fundo das Seções (Dados do Filme, Resenhas) */
-    --color-review-bg: #E2D8C3;         /* Fundo da Caixa de Resenha */
+    --color-dark-brown: #3F2305;      /* Fundo do Header e Footer */
+    --color-light-beige: #F5F0E1;     /* Fundo das Seções (Dados do Filme, Resenhas) */
+    --color-review-bg: #E2D8C3;       /* Fundo da Caixa de Resenha */
     
-    /* Cores de Texto e Detalhes - ATUALIZADAS */
-    --color-text-header: #F2EAD3;       /* COR FORNECIDA: Texto do Menu/Footer */
-    --color-carousel-bg: #DFD7BF;       /* COR FORNECIDA: Fundo do Elenco/Carousel */
-    --color-text-dark: #333333;         /* COR FORNECIDA: Texto Padrão (Dados do Filme) */
-    --color-title-dark: #3F2305;        /* COR FORNECIDA: Títulos e Nomes em Destaque */
-    --color-btn-more: #A06E49;          /* Cor do botão "Ver mais" */
+    /* Cores de Texto e Detalhes */
+    --color-text-header: #F2EAD3;     /* Texto do Menu/Footer */
+    --color-carousel-bg: #DFD7BF;     /* Fundo do Elenco/Carousel */
+    --color-text-dark: #333333;       /* Texto Padrão (Dados do Filme) */
+    --color-title-dark: #3F2305;      /* Títulos e Nomes em Destaque */
+    --color-btn-more: #A06E49;        /* Cor do botão "Ver mais" */
     
-    --font-primary: 'League Spartan', sans-serif;
+    --font-primary: 'League Spartan', sans-serif; /* Define a fonte primária do projeto */
 }
 
 /* Reset básico e tipografia */
 * {
+    /* Reset: Remove margens e preenchimentos padrão e usa o modelo de caixa 'border-box' */
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; 
 }
 
 body {
+    /* Configurações tipográficas e de fundo base para todo o corpo */
     font-family: var(--font-primary);
     line-height: 1.6;
     font-size: 24px; 
@@ -32,36 +34,40 @@ body {
 }
 
 .container {
+    /* Padrão para centralizar o conteúdo e limitar a largura */
     width: 90%;
-    max-width: 1200px; /* PC */
-    margin: 0 auto;
+    max-width: 1200px;
+    margin: 0 auto; 
 }
 
 /* --- Botão "Ver mais" --- */
 .btn-more {
-    background-color: var(--color-dark-brown); /* Fundo dark brown */
-    color: white; /* Texto branco */
-    padding: 8px 25px; /* Ajuste o padding para o formato oval/arredondado */
+    /* Estilização principal do botão com cantos arredondados */
+    background-color: var(--color-dark-brown);
+    color: white;
+    padding: 8px 25px;
     border: none;
-    border-radius: 20px; /* Grande o suficiente para as pontas arredondadas */
+    border-radius: 20px;
     font-weight: 500;
     cursor: pointer;
     transition: background-color 0.3s;
     
-    /* Remove a margem extra, pois o flexbox já cuida do espaço */
     margin-left: 0; 
 }
 
 .btn-more:hover {
+    /* Efeito hover para feedback visual */
     background-color: #4a2f22;
 }
 
 .section-header {
+    /* Contêiner Flex para alinhar o título (h2) e o botão (.btn-more) */
     display: flex;
-    align-items: baseline;
+    align-items: baseline; /* Alinha o texto base do h2 com o centro vertical do botão */
     padding: 30px 0 15px 0;
 }
 .section-header h2 {
+    /* Separa o h2 do botão "Ver mais" */
     display: inline-block;
     margin-right: 15px; 
 }
@@ -70,38 +76,42 @@ body {
 /* 1. HEADER (Menu) */
 /* ---------------------------------- */
 .main-header {
+    /* Estilização do cabeçalho */
     background-color: var(--color-dark-brown);
     font-weight: bold;
     font-size: 24px; 
-    line-height: 64px;
+    line-height: 64px; /* Define a altura da barra do header */
 }
 
 .header-content {
+    /* Flexbox para alinhar Logo (esquerda) e Menu (direita) */
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: center; 
 }
 
 .logo {
-    height: 30px; /* Ajuste conforme a imagem real */
+    height: 30px; /* Altura do logo */
 }
 
 .main-nav ul {
+    /* Layout horizontal dos links de navegação */
     list-style: none;
     display: flex;
     gap: 25px;
 }
 
 .main-nav a {
-    /* Bold - 24px, #F2EAD3 */
+    /* Estilização dos links de navegação */
     color: var(--color-text-header); 
     font-weight: bold; 
     font-size: 24px; 
-    line-height: 27px; /* Novo: Espaçamento de linha */
+    line-height: 27px;
     text-decoration: none;
 }
 
 .main-nav a:hover {
+    /* Efeito de transparência no hover */
     opacity: 0.8;
 }
 
@@ -109,17 +119,20 @@ body {
 /* 2. DADOS DO FILME */
 /* ---------------------------------- */
 .movie-details-section {
+    /* Estilização da seção de detalhes */
     background-color: var(--color-light-beige);
     padding: 40px 0;
-    color: var(--color-text-dark); /* Cor fornecida para o texto do filme */
+    color: var(--color-text-dark);
 }
 
 .movie-details-content {
+    /* Flexbox para alinhar o pôster com o bloco de informações */
     display: flex;
     gap: 40px;
 }
 
 .movie-poster img {
+    /* Estilização da imagem do pôster */
     width: 280px;
     height: auto;
     border-radius: 8px;
@@ -127,66 +140,81 @@ body {
 }
 
 .movie-info h1 {
-    /* movie info h1: Bold - 48px, #3F2305 */
+    /* Título principal do filme */
     font-size: 48px;
     font-weight: bold; 
     color: var(--color-title-dark);
-    line-height: 55px; /* Novo: Espaçamento de linha */
+    line-height: 55px;
     margin-bottom: 10px;
 }
 
 .movie-info h2 {
+    /* Subtítulo (Sinopse) */
     font-size: 1.3em;
     margin: 20px 0 5px 0;
-    color: var(--color-title-dark); /* Cor fornecida para títulos */
+    color: var(--color-title-dark);
 }
 
 .movie-info p {
-    /* movie info p (Sinopse e Parágrafos): Regular, herda 18px do body. */
+    /* Parágrafos gerais */
     font-size: 24px; 
     font-weight: normal;
+    margin-bottom: 5px;
 }
 
 .info-grid {
+    /* Flexbox para as duas colunas de dados */
     display: flex;
-    gap: 40px;
+    gap: 60px; /* Espaçamento horizontal entre as colunas */
     margin-top: 15px;
+}
+.info-grid .grid-item {
+    /* Flexbox para empilhar os dados verticalmente e alinhá-los ao topo */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px; /* Espaçamento vertical entre os itens de dados */
 }
 
 .info-grid strong {
-    /* Títulos dos Dados: Bold - 24px, #3F2305 */
+    /* Estilo do título de cada dado (Bold, cor escura) */
     font-weight: bold;
     font-size: 24px; 
     color: var(--color-title-dark); 
-    line-height: 27px; /* Novo: Espaçamento de linha */
+    line-height: 27px;
+    margin-bottom: 2px;
 }
 
 /* ---------------------------------- */
 /* 3. ELENCO (Carousel) */
 /* ---------------------------------- */
 .cast-section {
-    background-color: var(--color-carousel-bg); /* Cor fornecida para o fundo do carousel */
+    /* Estilização da seção de elenco */
+    background-color: var(--color-carousel-bg);
     padding-bottom: 40px;
     border-top: 1px solid #e0e0e0;
     
 }
 .cast-section h2 {
-   font-weight: bold;
+    /* Título da seção de elenco */
+    font-weight: bold;
     font-size: 36px; 
     color: var(--color-dark-brown); 
-    line-height: 40px; /* Novo: Espaçamento de linha */
+    line-height: 40px;
 }
 .cast-carousel {
     padding-bottom: 40px;
 }
 
 .cast-member {
+    /* Estilização de cada card de ator */
     text-align: center;
     padding: 10px;
     margin-top: 20px;
 }
 
 .cast-member img {
+    /* Estilização das fotos (circular) */
     width: 150px;
     height: 150px;
     object-fit: cover;
@@ -196,22 +224,22 @@ body {
 }
 
 .actor-name {
-    /* actor name: Bold - 24px, #333333 */
+    /* Nome do ator (duplicado, mas mantido como no original) */
     font-weight:bold;
     font-size: 24px; 
     color: var(--color-text-dark);
-    line-height: 27px; /* Novo: Espaçamento de linha */
+    line-height: 27px;
 }
 
 .actor-name {
-    /* actor name: Bold - 24px, #333333 */
+    /* Nome do ator (duplicado, mas mantido como no original) */
     font-weight: bold;
     font-size: 24px; 
     color: var(--color-text-dark);
-    line-height: 27px; /* Novo: Espaçamento de linha */
+    line-height: 27px;
 }
 
-/* Customização do Owl Carousel Navigation */
+/* Customização do Owl Carousel Navigation (setas e pontos) */
 .owl-theme .owl-nav [class*='owl-'] {
     color: var(--color-title-dark);
     font-size: 2.5em;
@@ -222,6 +250,7 @@ body {
 
 .owl-theme .owl-dots .owl-dot.active span,
 .owl-theme .owl-dots .owl-dot:hover span {
+    /* Cor dos indicadores ativos */
     background: var(--color-title-dark);
 }
 
@@ -229,34 +258,39 @@ body {
 /* 4. RESENHAS */
 /* ---------------------------------- */
 .reviews-section {
+    /* Estilização da seção de resenhas */
     background-color: var(--color-light-beige);
     padding-bottom: 40px;
     border-top: 1px solid #e0e0e0;
 }
 
 .reviews-section h2 {
-      font-weight: bold;
+    /* Título da seção de resenhas */
+    font-weight: bold;
     font-size: 36px; 
     color: var(--color-dark-brown); 
-    line-height: 40px; /* Novo: Espaçamento de linha */
+    line-height: 40px;
 }
 
 .reviews-grid {
+    /* Flexbox para as caixas de resenha (lado a lado) */
     display: flex;
     gap: 20px;
     margin-top: 20px;
 }
 
 .review-box {
+    /* Estilização de cada caixa de resenha */
     background-color: var(--color-review-bg);
     padding: 20px;
     border-radius: 8px;
-    flex: 1;
+    flex: 1; /* Ocupa espaço igual */
     font-size: 18px;
     position: relative;
 }
 
 .review-box h3 {
+    /* Título da resenha */
     font-size: 24px;
     margin-bottom: 10px;
     color: var(--color-title-dark);
@@ -264,6 +298,7 @@ body {
 }
 
 .review-author {
+    /* Estilo da linha "por [Nome]" */
     margin-top: 15px;
     font-style: italic;
     font-size: 0.9em;
@@ -271,14 +306,16 @@ body {
 }
 
 .review-author-name {
+    /* Destaque do nome do autor */
     color: var(--color-dark-brown); 
-    font-weight: bold; /* Opcional: para dar mais destaque */
-    font-style: normal; /* Remove o itálico apenas do nome */
+    font-weight: bold;
+    font-style: normal;
     font-size: 24px; 
     line-height: 27px;
 }
 
 .review-date-note {
+    /* Flexbox para alinhar Data (esquerda) e Nota (direita) */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -287,29 +324,31 @@ body {
 }
 
 .review-note {
+    /* Estilo da nota/avaliação */
     font-weight: 700;
     font-size: 24px;
-    line-height: 27px;  
+    line-height: 27px;
     color: var(--color-title-dark);
 }
-
 
 
 /* ---------------------------------- */
 /* 5. FOOTER */
 /* ---------------------------------- */
 .main-footer {
+    /* Estilização da seção do rodapé */
     background-color: var(--color-dark-brown);
     padding: 40px 0;
-     font-weight:bold;
+    font-weight:bold;
     font-size: 24px; 
-    line-height: 27px; /* Novo: Espaçamento de linha */
+    line-height: 27px;
 }
 
 .footer-content {
+    /* Flexbox para alinhar Logo (esquerda) e Links (direita) */
     display: flex;
     align-items: flex-start;
-    gap: 50px;
+    gap: 80px;
 }
 
 .footer-logo img {
@@ -317,17 +356,21 @@ body {
 }
 
 .footer-links {
+    /* Flexbox para as colunas de links */
     display: flex;
-    gap: 50px;
+    justify-content: space-between;
+    flex-grow: 1;
 }
 
 .link-column {
+    /* Empilha os links verticalmente */
     display: flex;
     flex-direction: column;
 }
 
 .link-column a {
-    color: var(--color-text-header); /* Cor fornecida */
+    /* Estilização dos links do rodapé */
+    color: var(--color-text-header);
     text-decoration: none;
     margin-bottom: 10px;
     font-size: 24px;
@@ -337,17 +380,18 @@ body {
 }
 
 .link-column a:hover {
+    /* Efeito hover de cor */
     color: #f5f0e1;
 }
 
 /* ---------------------------------- */
-/* RESPONSIVIDADE */
+/* RESPONSIVIDADE (Media Queries) */
 /* ---------------------------------- */
 
 /* TABLET (max-width: 1024px) */
 @media (max-width: 1024px) {
     .info-grid {
-        gap: 20px;
+        gap: 20px; /* Reduz o espaço entre as colunas de dados */
     }
 }
 
@@ -356,11 +400,11 @@ body {
 @media (max-width: 768px) {
     
     h1 {
-        font-size: 2em !important;
+        font-size: 2em !important; /* Força o tamanho do h1 a ser menor */
     }
 
-    /* Dados do Filme: Quebra para stack vertical */
     .movie-details-content {
+        /* Pôster e Info: Layout vertical */
         flex-direction: column;
         align-items: center;
         text-align: center;
@@ -373,34 +417,40 @@ body {
 
     .movie-info {
         margin-top: 20px;
-        text-align: left;
+        text-align: left; /* Mantém o texto justificado/alinhado para legibilidade */
     }
     
     .movie-info h1 {
-        text-align: center;
+        text-align: center; /* Centraliza apenas o título principal */
     }
 
     .info-grid {
+        /* Colunas de Dados: Layout vertical */
         flex-direction: column;
         gap: 0;
     }
 
-    /* Resenhas: Quebra para stack vertical */
     .reviews-grid {
+        /* Resenhas: Layout vertical */
         flex-direction: column;
     }
 
-    /* Footer: Quebra para stack vertical */
     .footer-content {
+        /* Rodapé: Layout vertical (Logo + Links) */
         flex-direction: column;
         align-items: center;
         text-align: center;
+        gap:30px
     }
 
     .footer-links {
+        /* Colunas de Links: Layout vertical e centralizado */
         flex-direction: column;
         gap: 20px;
-        margin-top: 20px;
+        margin-top: 0px;
+        justify-content: center;
+        align-items: center;
+        flex-grow: unset;
     }
     
     .link-column {
@@ -411,6 +461,6 @@ body {
 /* MOBILE (max-width: 480px) */
 @media (max-width: 480px) {
     .main-nav ul {
-        gap: 15px;
+        gap: 15px; /* Reduz o espaço da navegação */
     }
 }
